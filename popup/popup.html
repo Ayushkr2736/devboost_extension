@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevBoost</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h1>DevBoost</h1>
+        </div>
+        <label class="theme-toggle" aria-label="Toggle Dark Mode">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="slider"></span>
+        </label>
+    </header>
+
+    <nav class="main-nav">
+        <button class="nav-item active" data-tab="snippets">Snippets</button>
+        <button class="nav-item" data-tab="notes">Notes</button>
+        <button class="nav-item" data-tab="search">Search</button>
+        <button class="nav-item" data-tab="timer">Timer</button>
+    </nav>
+
+    <main class="content-area">
+        <!-- Snippets Section -->
+        <section id="snippets" class="tab-pane active">
+            <div class="section-header">
+                <h2>My Snippets</h2>
+                <button class="icon-btn" aria-label="Add Snippet">+</button>
+            </div>
+            <div class="empty-state">
+                <p>No snippets saved yet.</p>
+            </div>
+        </section>
+
+        <!-- Notes Section -->
+        <section id="notes" class="tab-pane">
+            <div class="section-header">
+                <h2>Notes & Todos</h2>
+                <button class="icon-btn" aria-label="Add Note">+</button>
+            </div>
+            <div class="empty-state">
+                <p>No todos yet. Click + to add one!</p>
+            </div>
+        </section>
+
+
+        <!-- Quick Search Section -->
+        <section id="search" class="tab-pane">
+            <h2>Quick Search</h2>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search GitHub / StackOverflow" />
+            </div>
+
+            <div class="quick-links">
+                <button id="githubSearch" class="chip">GitHub</button>
+                <button id="stackSearch" class="chip">StackOverflow</button>
+            </div>
+        </section>
+
+        <!-- Focus Timer Section -->
+        <section id="timer" class="tab-pane">
+            <h2>Focus Timer</h2>
+
+            <div class="timer-display">
+                <span class="time" id="timerTime">25:00</span>
+                <span class="status">Focus Time</span>
+            </div>
+
+            <div class="timer-controls">
+                <button class="btn btn-primary" id="startTimerBtn">Start</button>
+                <button class="btn btn-outline" id="resetTimerBtn">Reset</button>
+            </div>
+        </section>
+
+
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
